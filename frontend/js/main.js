@@ -44,6 +44,7 @@ const home = document.getElementById("home");
 const mapDiv = document.getElementById("map");
 const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
+const langButton = document.getElementById("lang-button");
 
 // Idioma
 let lang = "es";
@@ -229,6 +230,11 @@ backButton.addEventListener("click", () => {
   mapDiv.classList.add("hidden");
   backButton.classList.add("hidden");
   home.classList.remove("hidden");
+});
+
+langButton.addEventListener("click", () => {
+  lang = lang === "es" ? "en" : "es";
+  translate();
 });
 
 translate();
