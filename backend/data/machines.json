@@ -11,26 +11,113 @@
     "photo_credit": "NASA (AS11-40-5942)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html",
     "scenes": [
-      { "es": "Me dejaron en la Luna en 1969, al lado de las primeras huellas humanas. Soy un espejo, y no tengo motor ni batería.",
-        "en": "I was left on the Moon in 1969, next to the first human footprints. I'm a mirror, with no motor and no battery." },
-      { "es": "Estoy hecho de 100 prismas de vidrio. Si me apuntás con luz, te la devuelvo justo a vos, vengas de donde vengas.",
-        "en": "I'm made of 100 glass prisms. If you shine a light at me, I send it straight back to you, wherever you are." },
-      { "es": "Desde la Tierra me disparan rayos láser. La luz llega hasta mí y vuelve en unos 2,5 segundos, y con ese tiempo calculan a qué distancia estoy, con un error de milímetros.",
-        "en": "People on Earth fire lasers at me. The light reaches me and comes back in about 2.5 seconds, and from that time they work out how far away I am, to within millimeters." },
-      { "es": "Así descubrieron que la Luna se aleja de la Tierra unos 3,8 cm por año.",
-        "en": "That's how they found out the Moon moves away from Earth about 3.8 cm a year." },
-      { "es": "Mis astronautas se fueron hace más de 55 años. Como no necesito energía, sigo funcionando: todavía hay observatorios que me apuntan con sus láseres.",
-        "en": "My astronauts left more than 55 years ago. Since I don't need power, I still work, and observatories still aim their lasers at me." }
+      {
+        "es": "Me dejaron en la Luna en 1969, al lado de las primeras huellas humanas. Soy un espejo, y no tengo motor ni batería.",
+        "en": "I was left on the Moon in 1969, next to the first human footprints. I'm a mirror, with no motor and no battery."
+      },
+      {
+        "es": "Estoy hecho de 100 prismas de vidrio. Si me apuntás con luz, te la devuelvo justo a vos, vengas de donde vengas.",
+        "en": "I'm made of 100 glass prisms. If you shine a light at me, I send it straight back to you, wherever you are."
+      },
+      {
+        "es": "Desde la Tierra me disparan rayos láser. La luz llega hasta mí y vuelve en unos 2,5 segundos, y con ese tiempo calculan a qué distancia estoy, con un error de milímetros.",
+        "en": "People on Earth fire lasers at me. The light reaches me and comes back in about 2.5 seconds, and from that time they work out how far away I am, to within millimeters."
+      },
+      {
+        "es": "Así descubrieron que la Luna se aleja de la Tierra unos 3,8 cm por año.",
+        "en": "That's how they found out the Moon moves away from Earth about 3.8 cm a year."
+      },
+      {
+        "es": "Mis astronautas se fueron hace más de 55 años. Como no necesito energía, sigo funcionando: todavía hay observatorios que me apuntan con sus láseres.",
+        "en": "My astronauts left more than 55 years ago. Since I don't need power, I still work, and observatories still aim their lasers at me."
+      }
     ],
-    "question": {
-      "es": "¿Por qué sigo funcionando después de más de 55 años?",
-      "en": "Why do I still work after more than 55 years?",
-      "options": [
-        { "es": "Tengo paneles solares", "en": "I have solar panels", "correct": false },
-        { "es": "No necesito energía: solo devuelvo la luz", "en": "I don't need power: I just send the light back", "correct": true },
-        { "es": "Los astronautas vuelven a cambiarme las pilas", "en": "Astronauts come back to change my batteries", "correct": false }
-      ]
-    }
+    "questions": [
+      {
+        "es": "¿De qué estoy hecho?",
+        "en": "What am I made of?",
+        "options": [
+          {
+            "es": "De un solo espejo grande",
+            "en": "One big mirror",
+            "correct": false
+          },
+          {
+            "es": "De 100 prismas de vidrio",
+            "en": "100 glass prisms",
+            "correct": true
+          },
+          {
+            "es": "De placas de metal",
+            "en": "Metal plates",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Cuánto tarda la luz del láser en llegar hasta mí y volver a la Tierra?",
+        "en": "How long does the laser light take to reach me and come back to Earth?",
+        "options": [
+          {
+            "es": "Unos 2,5 segundos",
+            "en": "About 2.5 seconds",
+            "correct": true
+          },
+          {
+            "es": "Una hora",
+            "en": "One hour",
+            "correct": false
+          },
+          {
+            "es": "Un día entero",
+            "en": "A whole day",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué descubrieron los científicos gracias a mí?",
+        "en": "What did scientists discover thanks to me?",
+        "options": [
+          {
+            "es": "Que la Luna se acerca a la Tierra",
+            "en": "That the Moon is getting closer to Earth",
+            "correct": false
+          },
+          {
+            "es": "Que la Luna no se mueve",
+            "en": "That the Moon doesn't move",
+            "correct": false
+          },
+          {
+            "es": "Que la Luna se aleja unos 3,8 cm por año",
+            "en": "That the Moon moves away about 3.8 cm a year",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "es": "¿Por qué sigo funcionando después de más de 55 años?",
+        "en": "Why do I still work after more than 55 years?",
+        "options": [
+          {
+            "es": "Tengo paneles solares",
+            "en": "I have solar panels",
+            "correct": false
+          },
+          {
+            "es": "No necesito energía: solo devuelvo la luz",
+            "en": "I don't need power: I just send the light back",
+            "correct": true
+          },
+          {
+            "es": "Los astronautas vuelven a cambiarme las pilas",
+            "en": "Astronauts come back to change my batteries",
+            "correct": false
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "apollo15-lrv",
@@ -44,26 +131,113 @@
     "photo_credit": "NASA (AS15-86-11603)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html",
     "scenes": [
-      { "es": "Viajé a la Luna plegado como una silla de playa, pegado al costado del módulo lunar. Allá me desplegaron y fui el primer auto que se manejó en otro mundo.",
-        "en": "I flew to the Moon folded up like a beach chair, strapped to the side of the lunar module. Once there, they unfolded me and I became the first car ever driven on another world." },
-      { "es": "No tenía techo ni nafta. Me movían dos baterías y un motor en cada rueda, y en la Luna no había dónde recargarlas.",
-        "en": "I had no roof and no gas. Two batteries and a motor in each wheel kept me going, and there was nowhere on the Moon to recharge them." },
-      { "es": "Con los astronautas David Scott y James Irwin recorrí casi 28 km entre cráteres y montañas. A pie nunca habrían llegado tan lejos.",
-        "en": "With astronauts David Scott and James Irwin I drove almost 28 km between craters and mountains. On foot they could never have gone that far." },
-      { "es": "En el cráter Spur encontraron una roca blanca de unos 4.000 millones de años, un pedazo de la Luna de cuando era joven. La llamaron 'Genesis Rock'.",
-        "en": "At Spur crater they found a white rock about 4 billion years old, a piece of the Moon from when it was young. They named it the 'Genesis Rock'." },
-      { "es": "Antes de irse me estacionaron mirando al módulo lunar, y mi cámara le mostró el despegue a la gente en la Tierra. Desde el espacio todavía se ven las marcas de mis ruedas.",
-        "en": "Before leaving, they parked me facing the lunar module, and my camera showed the liftoff to people on Earth. My wheel tracks can still be seen from space." }
+      {
+        "es": "Viajé a la Luna plegado como una silla de playa, pegado al costado del módulo lunar. Allá me desplegaron y fui el primer auto que se manejó en otro mundo.",
+        "en": "I flew to the Moon folded up like a beach chair, strapped to the side of the lunar module. Once there, they unfolded me and I became the first car ever driven on another world."
+      },
+      {
+        "es": "No tenía techo ni nafta. Me movían dos baterías y un motor en cada rueda, y en la Luna no había dónde recargarlas.",
+        "en": "I had no roof and no gas. Two batteries and a motor in each wheel kept me going, and there was nowhere on the Moon to recharge them."
+      },
+      {
+        "es": "Con los astronautas David Scott y James Irwin recorrí casi 28 km entre cráteres y montañas. A pie nunca habrían llegado tan lejos.",
+        "en": "With astronauts David Scott and James Irwin I drove almost 28 km between craters and mountains. On foot they could never have gone that far."
+      },
+      {
+        "es": "En el cráter Spur encontraron una roca blanca de unos 4.000 millones de años, un pedazo de la Luna de cuando era joven. La llamaron 'Genesis Rock'.",
+        "en": "At Spur crater they found a white rock about 4 billion years old, a piece of the Moon from when it was young. They named it the 'Genesis Rock'."
+      },
+      {
+        "es": "Antes de irse me estacionaron mirando al módulo lunar, y mi cámara le mostró el despegue a la gente en la Tierra. Desde el espacio todavía se ven las marcas de mis ruedas.",
+        "en": "Before leaving, they parked me facing the lunar module, and my camera showed the liftoff to people on Earth. My wheel tracks can still be seen from space."
+      }
     ],
-    "question": {
-      "es": "¿Por qué me estacionaron mirando al módulo lunar antes de irse?",
-      "en": "Why did they park me facing the lunar module before leaving?",
-      "options": [
-        { "es": "Para que no me llevara el viento", "en": "So the wind wouldn't blow me away", "correct": false },
-        { "es": "Para que mi cámara filmara el despegue", "en": "So my camera could film the liftoff", "correct": true },
-        { "es": "Para usarme en la misión siguiente", "en": "To use me on the next mission", "correct": false }
-      ]
-    }
+    "questions": [
+      {
+        "es": "¿Cómo viajé hasta la Luna?",
+        "en": "How did I travel to the Moon?",
+        "options": [
+          {
+            "es": "Plegado al costado del módulo lunar",
+            "en": "Folded up on the side of the lunar module",
+            "correct": true
+          },
+          {
+            "es": "En un cohete solo para mí",
+            "en": "In a rocket just for me",
+            "correct": false
+          },
+          {
+            "es": "Manejando por el espacio",
+            "en": "Driving through space",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué me daba energía para moverme?",
+        "en": "What gave me the power to move?",
+        "options": [
+          {
+            "es": "Nafta",
+            "en": "Gas",
+            "correct": false
+          },
+          {
+            "es": "Dos baterías",
+            "en": "Two batteries",
+            "correct": true
+          },
+          {
+            "es": "Paneles solares",
+            "en": "Solar panels",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué encontraron mis astronautas en el cráter Spur?",
+        "en": "What did my astronauts find at Spur crater?",
+        "options": [
+          {
+            "es": "Hielo",
+            "en": "Ice",
+            "correct": false
+          },
+          {
+            "es": "Restos de otra nave",
+            "en": "Pieces of another spacecraft",
+            "correct": false
+          },
+          {
+            "es": "Una roca de unos 4.000 millones de años",
+            "en": "A rock about 4 billion years old",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "es": "¿Por qué me estacionaron mirando al módulo lunar antes de irse?",
+        "en": "Why did they park me facing the lunar module before leaving?",
+        "options": [
+          {
+            "es": "Para que no me llevara el viento",
+            "en": "So the wind wouldn't blow me away",
+            "correct": false
+          },
+          {
+            "es": "Para que mi cámara filmara el despegue",
+            "en": "So my camera could film the liftoff",
+            "correct": true
+          },
+          {
+            "es": "Para usarme en la misión siguiente",
+            "en": "To use me on the next mission",
+            "correct": false
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "opportunity",
@@ -77,26 +251,113 @@
     "photo_credit": "NASA/JPL-Caltech (PIA17759)",
     "source_url": "https://www.jpl.nasa.gov/news/nasas-opportunity-rover-mission-on-mars-comes-to-end/",
     "scenes": [
-      { "es": "Llegué a Marte en enero de 2004. Me dijeron que tenía que durar 90 días y recorrer más o menos 1 km.",
-        "en": "I landed on Mars in January 2004. They told me I had to last 90 days and drive about 1 km." },
-      { "es": "En mis primeros días encontré unas bolitas chiquitas, como arándanos. Eran de hematita, un mineral que se forma con agua, así que Marte tuvo agua hace mucho tiempo.",
-        "en": "In my first days I found tiny little balls, like blueberries. They were made of hematite, a mineral that forms in water, so Mars had water a long time ago." },
-      { "es": "Funciono con energía del Sol. A veces el polvo me tapaba los paneles y me quedaba sin fuerza, hasta que pasaba un remolino de viento y me los limpiaba.",
-        "en": "I run on sunlight. Sometimes dust covered my panels and I ran out of strength, until a whirlwind came by and cleaned them off." },
-      { "es": "En 2015 completé la distancia de una maratón, 42 km. Para el final había recorrido más de 45.",
-        "en": "In 2015 I finished the distance of a marathon, 42 km. By the end I had driven more than 45." },
-      { "es": "En 2018 una tormenta de polvo cubrió todo Marte y tapó el Sol. Mis paneles se quedaron sin luz y dejé de responder, aunque desde la Tierra me llamaron más de 835 veces.",
-        "en": "In 2018 a dust storm covered all of Mars and blocked the Sun. My panels got no light and I stopped answering, even though Earth called me more than 835 times." }
+      {
+        "es": "Llegué a Marte en enero de 2004. Me dijeron que tenía que durar 90 días y recorrer más o menos 1 km.",
+        "en": "I landed on Mars in January 2004. They told me I had to last 90 days and drive about 1 km."
+      },
+      {
+        "es": "En mis primeros días encontré unas bolitas chiquitas, como arándanos. Eran de hematita, un mineral que se forma con agua, así que Marte tuvo agua hace mucho tiempo.",
+        "en": "In my first days I found tiny little balls, like blueberries. They were made of hematite, a mineral that forms in water, so Mars had water a long time ago."
+      },
+      {
+        "es": "Funciono con energía del Sol. A veces el polvo me tapaba los paneles y me quedaba sin fuerza, hasta que pasaba un remolino de viento y me los limpiaba.",
+        "en": "I run on sunlight. Sometimes dust covered my panels and I ran out of strength, until a whirlwind came by and cleaned them off."
+      },
+      {
+        "es": "En 2015 completé la distancia de una maratón, 42 km. Para el final había recorrido más de 45.",
+        "en": "In 2015 I finished the distance of a marathon, 42 km. By the end I had driven more than 45."
+      },
+      {
+        "es": "En 2018 una tormenta de polvo cubrió todo Marte y tapó el Sol. Mis paneles se quedaron sin luz y dejé de responder, aunque desde la Tierra me llamaron más de 835 veces.",
+        "en": "In 2018 a dust storm covered all of Mars and blocked the Sun. My panels got no light and I stopped answering, even though Earth called me more than 835 times."
+      }
     ],
-    "question": {
-      "es": "¿Qué terminó con mi misión?",
-      "en": "What ended my mission?",
-      "options": [
-        { "es": "Me caí en un cráter", "en": "I fell into a crater", "correct": false },
-        { "es": "Se me rompieron las ruedas", "en": "My wheels broke", "correct": false },
-        { "es": "Una tormenta de polvo tapó el Sol", "en": "A dust storm blocked the Sun", "correct": true }
-      ]
-    }
+    "questions": [
+      {
+        "es": "¿Cuánto tiempo me pidieron que durara en Marte?",
+        "en": "How long was I asked to last on Mars?",
+        "options": [
+          {
+            "es": "Una semana",
+            "en": "One week",
+            "correct": false
+          },
+          {
+            "es": "90 días",
+            "en": "90 days",
+            "correct": true
+          },
+          {
+            "es": "10 años",
+            "en": "10 years",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué demostraron las bolitas de hematita que encontré?",
+        "en": "What did the hematite balls I found show?",
+        "options": [
+          {
+            "es": "Que Marte tuvo agua hace mucho tiempo",
+            "en": "That Mars had water a long time ago",
+            "correct": true
+          },
+          {
+            "es": "Que en Marte hay plantas",
+            "en": "That there are plants on Mars",
+            "correct": false
+          },
+          {
+            "es": "Que en Marte llueve todos los días",
+            "en": "That it rains every day on Mars",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué me limpiaba el polvo de los paneles solares?",
+        "en": "What cleaned the dust off my solar panels?",
+        "options": [
+          {
+            "es": "Astronautas que me visitaban",
+            "en": "Astronauts who visited me",
+            "correct": false
+          },
+          {
+            "es": "La lluvia",
+            "en": "The rain",
+            "correct": false
+          },
+          {
+            "es": "Remolinos de viento",
+            "en": "Whirlwinds",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "es": "¿Qué terminó con mi misión?",
+        "en": "What ended my mission?",
+        "options": [
+          {
+            "es": "Me caí en un cráter",
+            "en": "I fell into a crater",
+            "correct": false
+          },
+          {
+            "es": "Se me rompieron las ruedas",
+            "en": "My wheels broke",
+            "correct": false
+          },
+          {
+            "es": "Una tormenta de polvo tapó el Sol",
+            "en": "A dust storm blocked the Sun",
+            "correct": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ingenuity",
@@ -110,25 +371,112 @@
     "photo_credit": "NASA/JPL-Caltech (PIA24648)",
     "source_url": "https://www.jpl.nasa.gov/images/pia26237-ingenuity-at-valinor-hills/",
     "scenes": [
-      { "es": "Llegué a Marte en 2021, enganchado debajo del rover Perseverance. Peso 1,8 kg, menos que una botella de agua de 2 litros.",
-        "en": "I arrived on Mars in 2021, tucked under the belly of the Perseverance rover. I weigh 1.8 kg, less than a 2-liter bottle of water." },
-      { "es": "Mi trabajo era averiguar si se podía volar en Marte. El aire allá es tan fino que mis palas giran a unas 2.500 vueltas por minuto.",
-        "en": "My job was to find out if flying on Mars was possible. The air there is so thin that my blades spin at about 2,500 turns a minute." },
-      { "es": "El 19 de abril de 2021 subí 3 metros y estuve 39 segundos en el aire: el primer vuelo con motor en otro planeta. Llevaba un pedacito de tela del avión de los hermanos Wright.",
-        "en": "On April 19, 2021, I rose 3 meters and stayed in the air for 39 seconds: the first powered flight on another planet. I carried a tiny piece of cloth from the Wright brothers' airplane." },
-      { "es": "Me habían planeado para 5 vuelos e hice 72. En muchos volaba adelante para mostrarle el camino a Perseverance.",
-        "en": "I was planned for 5 flights and I made 72. On many of them I flew ahead to scout the way for Perseverance." },
-      { "es": "En enero de 2024 se me dañaron las palas al aterrizar y no pude volar más. Sigo parado en un lugar que el equipo apodó Valinor Hills.",
-        "en": "In January 2024 my blades were damaged during a landing and I couldn't fly anymore. I'm still standing in a place the team nicknamed Valinor Hills." }
+      {
+        "es": "Llegué a Marte en 2021, enganchado debajo del rover Perseverance. Peso 1,8 kg, menos que una botella de agua de 2 litros.",
+        "en": "I arrived on Mars in 2021, tucked under the belly of the Perseverance rover. I weigh 1.8 kg, less than a 2-liter bottle of water."
+      },
+      {
+        "es": "Mi trabajo era averiguar si se podía volar en Marte. El aire allá es tan fino que mis palas giran a unas 2.500 vueltas por minuto.",
+        "en": "My job was to find out if flying on Mars was possible. The air there is so thin that my blades spin at about 2,500 turns a minute."
+      },
+      {
+        "es": "El 19 de abril de 2021 subí 3 metros y estuve 39 segundos en el aire: el primer vuelo con motor en otro planeta. Llevaba un pedacito de tela del avión de los hermanos Wright.",
+        "en": "On April 19, 2021, I rose 3 meters and stayed in the air for 39 seconds: the first powered flight on another planet. I carried a tiny piece of cloth from the Wright brothers' airplane."
+      },
+      {
+        "es": "Me habían planeado para 5 vuelos e hice 72. En muchos volaba adelante para mostrarle el camino a Perseverance.",
+        "en": "I was planned for 5 flights and I made 72. On many of them I flew ahead to scout the way for Perseverance."
+      },
+      {
+        "es": "En enero de 2024 se me dañaron las palas al aterrizar y no pude volar más. Sigo parado en un lugar que el equipo apodó Valinor Hills.",
+        "en": "In January 2024 my blades were damaged during a landing and I couldn't fly anymore. I'm still standing in a place the team nicknamed Valinor Hills."
+      }
     ],
-    "question": {
-      "es": "¿Por qué es tan difícil volar en Marte?",
-      "en": "Why is it so hard to fly on Mars?",
-      "options": [
-        { "es": "Porque hace mucho calor", "en": "Because it's very hot", "correct": false },
-        { "es": "Porque el aire es muy fino y a las palas les cuesta empujarlo", "en": "Because the air is very thin and the blades have little to push against", "correct": true },
-        { "es": "Porque hay mucha gravedad", "en": "Because there is a lot of gravity", "correct": false }
-      ]
-    }
+    "questions": [
+      {
+        "es": "¿Cómo llegué a Marte?",
+        "en": "How did I get to Mars?",
+        "options": [
+          {
+            "es": "Enganchado debajo del rover Perseverance",
+            "en": "Tucked under the Perseverance rover",
+            "correct": true
+          },
+          {
+            "es": "Volando solo desde la Tierra",
+            "en": "Flying by myself from Earth",
+            "correct": false
+          },
+          {
+            "es": "Dentro del rover Opportunity",
+            "en": "Inside the Opportunity rover",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Por qué es tan difícil volar en Marte?",
+        "en": "Why is it so hard to fly on Mars?",
+        "options": [
+          {
+            "es": "Porque hace mucho calor",
+            "en": "Because it's very hot",
+            "correct": false
+          },
+          {
+            "es": "Porque el aire es muy fino y a las palas les cuesta empujarlo",
+            "en": "Because the air is very thin and the blades have little to push against",
+            "correct": true
+          },
+          {
+            "es": "Porque hay mucha gravedad",
+            "en": "Because there is a lot of gravity",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "¿Qué llevaba conmigo en mi primer vuelo?",
+        "en": "What did I carry on my first flight?",
+        "options": [
+          {
+            "es": "Una foto de la Tierra",
+            "en": "A photo of Earth",
+            "correct": false
+          },
+          {
+            "es": "Un pedacito de tela del avión de los hermanos Wright",
+            "en": "A tiny piece of cloth from the Wright brothers' airplane",
+            "correct": true
+          },
+          {
+            "es": "Una bandera",
+            "en": "A flag",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "es": "Me planearon para 5 vuelos. ¿Cuántos hice?",
+        "en": "I was planned for 5 flights. How many did I make?",
+        "options": [
+          {
+            "es": "5",
+            "en": "5",
+            "correct": false
+          },
+          {
+            "es": "500",
+            "en": "500",
+            "correct": false
+          },
+          {
+            "es": "72",
+            "en": "72",
+            "correct": true
+          }
+        ]
+      }
+    ]
   }
 ]
