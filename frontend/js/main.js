@@ -69,9 +69,13 @@ const playButton = document.getElementById("play");
 const readyBack = document.getElementById("ready-back");
 const photoBox = document.getElementById("photo-box");
 const readyClose = document.getElementById("ready-close");
+const quizQuestion = document.getElementById("quiz-question");
+const quizOptions = document.getElementById("quiz-options");
+const quizResult = document.getElementById("quiz-result");
 
 let scenes = [];
 let sceneIndex = 0;
+let question = null;
 
 const views = { scene: sceneView, ready: readyView, quiz: quizView };
 
@@ -90,6 +94,19 @@ function showScene() {
   storyPrev.classList.toggle("hidden", sceneIndex === 0);
 }
 
+function showQuiz() {
+  quizQuestion.textContent = question.es;
+  quizResult.textContent = "";
+  quizOptions.innerHTML = "";
+  question.options.forEach((option) => {
+    const button = document.createElement("button");
+    button.textContent = option.es;
+    button.dataset.id = option.id;
+    quizOptions.appendChild(button);
+  });
+  showView("quiz");
+}
+
 function openStory(id) {
   fetch(`api/machines/${id}`)
     .then((response) => response.json())
@@ -99,6 +116,7 @@ function openStory(id) {
       storyPhoto.alt = machine.name.es;
       storyCredit.textContent = "Foto: " + machine.photo.credit;
       scenes = machine.scenes;
+      question = machine.question;
       sceneIndex = 0;
       showScene();
       showView("scene");   
@@ -124,9 +142,7 @@ readyBack.addEventListener("click", () => {
   showView("scene");
 });
 
-playButton.addEventListener("click", () => {
-  showView("quiz");
-});
+playButton.addEventListener("click", showQuiz);
 
 function closeStory() {
   story.classList.add("hidden");
