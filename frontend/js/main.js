@@ -4,12 +4,55 @@ const TILES = {
   moon: "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",
   mars: "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg"
 };
+const TEXTS = {
+  es: {
+    "home-subtitle": "Elegí un mundo para explorar",
+    moon: "🌕 Luna",
+    mars: "🔴 Marte",
+    back: "← Volver al inicio",
+    prev: "Anterior",
+    next: "Siguiente",
+    "ready-title": "¿Listo para jugar?",
+    "back-short": "Volver",
+    play: "¡Jugar!",
+    close: "Cerrar",
+    lang: "🌐 English",
+    photo: "Foto: ",
+    correct: "¡Correcto!",
+    wrong: "Casi. ¡Probá de nuevo!"
+  },
+  en: {
+    "home-subtitle": "Choose a world to explore",
+    moon: "🌕 Moon",
+    mars: "🔴 Mars",
+    back: "← Back to start",
+    prev: "Previous",
+    next: "Next",
+    "ready-title": "Ready to play?",
+    "back-short": "Back",
+    play: "Play!",
+    close: "Close",
+    lang: "🌐 Español",
+    photo: "Photo: ",
+    correct: "Correct!",
+    wrong: "Almost. Try again!"
+  }
+};
 
 // Elementos de la página
 const home = document.getElementById("home");
 const mapDiv = document.getElementById("map");
 const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
+
+// Idioma
+let lang = "es";
+
+function translate() {
+  document.querySelectorAll("[data-t]").forEach((element) => {
+    element.textContent = TEXTS[lang][element.dataset.t];
+  });
+}
 
 // Mapa
 const map = L.map("map", {
@@ -187,3 +230,5 @@ backButton.addEventListener("click", () => {
   backButton.classList.add("hidden");
   home.classList.remove("hidden");
 });
+
+translate();
