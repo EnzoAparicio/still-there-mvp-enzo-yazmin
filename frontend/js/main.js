@@ -8,6 +8,7 @@ const TILES = {
 // Elementos de la página
 const home = document.getElementById("home");
 const mapDiv = document.getElementById("map");
+const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
 
 // Mapa
@@ -67,7 +68,9 @@ let sceneIndex = 0;
 
 function showScene() {
   storyText.textContent = scenes[sceneIndex].es;
+  const isFirst = sceneIndex === 0;
   const isLast = sceneIndex === scenes.length - 1;
+  storyPrev.classList.toggle("hidden", isFirst);
   storyNext.classList.toggle("hidden", isLast);
 }
 
@@ -85,6 +88,11 @@ function openStory(id) {
       story.classList.remove("hidden");
     });
 }
+
+storyPrev.addEventListener("click", () => {
+  sceneIndex = sceneIndex - 1;
+  showScene();
+});
 
 storyNext.addEventListener("click", () => {
   sceneIndex = sceneIndex + 1;
