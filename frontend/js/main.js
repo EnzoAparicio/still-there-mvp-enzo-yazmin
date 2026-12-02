@@ -19,7 +19,12 @@ const TEXTS = {
     lang: "🌐 English",
     photo: "Foto: ",
     correct: "¡Correcto!",
-    wrong: "Casi. ¡Probá de nuevo!"
+    wrong: "Casi. ¡Probá de nuevo!",
+    "next-question": "Siguiente pregunta",
+    "end-title": "¡Terminaste!",
+    "end-map": "Volver al mapa",
+    "question-of": "Pregunta {n} de {total}",
+    score: "Acertaste {n} de {total} al primer intento"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -35,7 +40,12 @@ const TEXTS = {
     lang: "🌐 Español",
     photo: "Photo: ",
     correct: "Correct!",
-    wrong: "Almost. Try again!"
+    wrong: "Almost. Try again!",
+    "next-question": "Next question",
+    "end-title": "You did it!",
+    "end-map": "Back to the map",
+    "question-of": "Question {n} of {total}",
+    score: "You got {n} of {total} on the first try"
   }
 };
 
@@ -116,22 +126,30 @@ const readyClose = document.getElementById("ready-close");
 const quizQuestion = document.getElementById("quiz-question");
 const quizOptions = document.getElementById("quiz-options");
 const quizResult = document.getElementById("quiz-result");
+const quizProgress = document.getElementById("quiz-progress");
+const quizNext = document.getElementById("quiz-next");
+const endView = document.getElementById("end-view");
+const endScore = document.getElementById("end-score");
+const endClose = document.getElementById("end-close");
 
 let scenes = [];
 let sceneIndex = 0;
-let question = null;
+let questions = [];
+let questionIndex = 0;
+let firstTryCount = 0;
+let failedBefore = false;
 let currentId = null;
 
-const views = { scene: sceneView, ready: readyView, quiz: quizView };
+const views = { scene: sceneView, ready: readyView, quiz: quizView, end: endView };
 
 function showView(name) {
   Object.keys(views).forEach((key) => {
     views[key].classList.toggle("hidden", key !== name);
   });
-  const isReady = name === "ready";
-  photoBox.classList.toggle("hidden", isReady);
-  storyTitle.classList.toggle("hidden", isReady);
-  storyClose.classList.toggle("hidden", isReady);
+  const isBig = name === "ready" || name === "end";
+  photoBox.classList.toggle("hidden", isBig);
+  storyTitle.classList.toggle("hidden", isBig);
+  storyClose.classList.toggle("hidden", isBig);
 }
 
 function showScene() {
@@ -139,11 +157,17 @@ function showScene() {
   storyPrev.classList.toggle("hidden", sceneIndex === 0);
 }
 
-function showQuiz() {
-  quizQuestion.textContent = 	question[lang];
+function showQuestion() {
+  const current = questions[questionIndex];
+  failedBefore = false;
+  quizProgress.textContent = TEXTS[lang]["question-of"]
+    .replace("{n}", questionIndex + 1)
+    .replace("{total}", questions.length);
+  quizQuestion.textContent = current[lang];
   quizResult.textContent = "";
+  quizNext.classList.add("hidden");
   quizOptions.innerHTML = "";
-  question.options.forEach((option) => {
+  current.options.forEach((option) => {
     const button = document.createElement("button");
     button.textContent = option[lang];
     button.dataset.id = option.id;
@@ -153,6 +177,19 @@ function showQuiz() {
   showView("quiz");
 }
 
+function startQuiz() {
+  questionIndex = 0;
+  firstTryCount = 0;
+  showQuestion();
+}
+
+function showEnd() {
+  endScore.textContent = TEXTS[lang].score
+    .replace("{n}", firstTryCount)
+    .replace("{total}", questions.length);
+  showView("end");
+}
+
 function answer(button) {
   fetch(`api/machines/${currentId}/answer`, {
     method: "POST",
@@ -160,14 +197,19 @@ function answer(button) {
     body: JSON.stringify({ optionId: Number(button.dataset.id) })
   })
     .then((response) => response.json())
-    .then((result) => {
+        .then((result) => {
       if (result.correct) {
+        if (!failedBefore) {
+          firstTryCount = firstTryCount + 1;
+        }
         button.classList.add("correct");
         quizResult.textContent = TEXTS[lang].correct;
         quizOptions.querySelectorAll("button").forEach((b) => {
           b.disabled = true;
         });
+        quizNext.classList.remove("hidden");
       } else {
+        failedBefore = true;
         button.classList.add("wrong");
         button.disabled = true;
         quizResult.textContent = TEXTS[lang].wrong;
@@ -184,7 +226,7 @@ function openStory(id) {
       storyPhoto.alt = machine.name[lang];
       storyCredit.textContent = TEXTS[lang].photo + machine.photo.credit;
       scenes = machine.scenes;
-      question = machine.question;
+      questions = machine.questions;
       currentId = id;
       sceneIndex = 0;
       showScene();
@@ -211,7 +253,16 @@ readyBack.addEventListener("click", () => {
   showView("scene");
 });
 
-playButton.addEventListener("click", showQuiz);
+playButton.addEventListener("click", startQuiz);
+
+quizNext.addEventListener("click", () => {
+  questionIndex = questionIndex + 1;
+  if (questionIndex === questions.length) {
+    showEnd();
+  } else {
+    showQuestion();
+  }
+});
 
 function closeStory() {
   story.classList.add("hidden");
@@ -219,6 +270,7 @@ function closeStory() {
 
 storyClose.addEventListener("click", closeStory);
 readyClose.addEventListener("click", closeStory);
+endClose.addEventListener("click", closeStory);
 
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
