@@ -26,9 +26,25 @@
         <h2 id="story-title"></h2>
         <img id="story-photo" alt="">
         <p id="story-credit"></p>
-        <p id="story-text"></p>
-        <button id="story-prev">Anterior</button>
-        <button id="story-next">Siguiente</button>
+
+        <div id="scene-view">
+          <p id="story-text"></p>
+          <button id="story-prev">Anterior</button>
+          <button id="story-next">Siguiente</button>
+        </div>
+
+        <div id="ready-view" class="hidden">
+          <p>¿Listo para jugar?</p>
+          <button id="play">¡Jugar!</button>
+          <button id="ready-back">Volver</button>
+        </div>
+
+        <div id="quiz-view" class="hidden">
+          <h3 id="quiz-question"></h3>
+          <div id="quiz-options"></div>
+          <p id="quiz-result"></p>
+        </div>
+
         <button id="story-close">Cerrar</button>
       </div>
     </div>
