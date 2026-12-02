@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS story_scenes (
 
 CREATE TABLE IF NOT EXISTS questions (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
-  machine_id TEXT NOT NULL UNIQUE REFERENCES machines(id),
+  machine_id TEXT NOT NULL REFERENCES machines(id),
+  position   INTEGER NOT NULL,
   text_es    TEXT NOT NULL,
   text_en    TEXT NOT NULL
 );

@@ -12,11 +12,13 @@ beforeAll(() => {
   app = createApp(db);
 });
 
-// Busca el id que la base le dio a la opción correcta (o a una incorrecta) de una máquina.
-async function optionIds(machineId) {
+// Busca el id que la base le dio a la opción correcta (o a una incorrecta)
+// de una pregunta de una máquina. index: 0 para la primera pregunta, 1 para la segunda...
+async function optionIds(machineId, index = 0) {
   const res = await request(app).get(`/api/machines/${machineId}`);
-  const correctText = data.find(m => m.id === machineId).question.options.find(o => o.correct).es;
-  const options = res.body.question.options;
+  const correctText = data.find(m => m.id === machineId)
+    .questions[index].options.find(o => o.correct).es;
+  const options = res.body.questions[index].options;
   return {
     correct: options.find(o => o.es === correctText).id,
     wrong: options.find(o => o.es !== correctText).id,
@@ -44,12 +46,20 @@ describe('GET /api/machines', () => {
 });
 
 describe('GET /api/machines/:id', () => {
-  test('devuelve la historia y la pregunta de una máquina', async () => {
+  test('devuelve la historia y las 4 preguntas de una máquina', async () => {
     const res = await request(app).get('/api/machines/opportunity');
     expect(res.status).toBe(200);
     expect(res.body.name.es).toBe('Rover Opportunity');
     expect(res.body.scenes.length).toBeGreaterThan(0);
-    expect(res.body.question.options).toHaveLength(3);
+    expect(res.body.questions).toHaveLength(4);
+    expect(res.body.questions.every(q => q.options.length === 3)).toBe(true);
+  });
+
+  test('todas las máquinas tienen 4 preguntas', async () => {
+    for (const m of data) {
+      const res = await request(app).get(`/api/machines/${m.id}`);
+      expect(res.body.questions).toHaveLength(4);
+    }
   });
 
   test('no envía cuál es la respuesta correcta', async () => {
@@ -76,6 +86,12 @@ describe('POST /api/machines/:id/answer', () => {
     const res = await request(app).post('/api/machines/ingenuity/answer').send({ optionId: wrong });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ correct: false });
+  });
+
+  test('valida también la última pregunta de la máquina', async () => {
+    const { correct } = await optionIds('ingenuity', 3);
+    const res = await request(app).post('/api/machines/ingenuity/answer').send({ optionId: correct });
+    expect(res.body).toEqual({ correct: true });
   });
 
   test('rechaza una opción de otra máquina', async () => {
