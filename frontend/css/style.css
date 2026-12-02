@@ -57,3 +57,19 @@ body {
 #home button:hover { /* efecto de rebote  al pasar el mouse */
   transform: translateY(-3px);
 }
+
+#back { /* botón de volver al inicio */
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2000;
+  font-family: Fredoka, sans-serif;
+  font-size: 18px;
+  padding: 8px 16px;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+  background: #FFD23F;
+  color: #1B1340;
+  box-shadow: 0 4px 0 #1B1340;
+  cursor: pointer;
+}
