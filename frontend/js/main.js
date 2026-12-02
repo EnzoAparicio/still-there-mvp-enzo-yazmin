@@ -62,16 +62,32 @@ const storyCredit = document.getElementById("story-credit");
 const storyText = document.getElementById("story-text");
 const storyNext = document.getElementById("story-next");
 const storyClose = document.getElementById("story-close");
+const sceneView = document.getElementById("scene-view");
+const readyView = document.getElementById("ready-view");
+const quizView = document.getElementById("quiz-view");
+const playButton = document.getElementById("play");
+const readyBack = document.getElementById("ready-back");
+const photoBox = document.getElementById("photo-box");
+const readyClose = document.getElementById("ready-close");
 
 let scenes = [];
 let sceneIndex = 0;
 
+const views = { scene: sceneView, ready: readyView, quiz: quizView };
+
+function showView(name) {
+  Object.keys(views).forEach((key) => {
+    views[key].classList.toggle("hidden", key !== name);
+  });
+  const isReady = name === "ready";
+  photoBox.classList.toggle("hidden", isReady);
+  storyTitle.classList.toggle("hidden", isReady);
+  storyClose.classList.toggle("hidden", isReady);
+}
+
 function showScene() {
   storyText.textContent = scenes[sceneIndex].es;
-  const isFirst = sceneIndex === 0;
-  const isLast = sceneIndex === scenes.length - 1;
-  storyPrev.classList.toggle("hidden", isFirst);
-  storyNext.classList.toggle("hidden", isLast);
+  storyPrev.classList.toggle("hidden", sceneIndex === 0);
 }
 
 function openStory(id) {
@@ -85,6 +101,7 @@ function openStory(id) {
       scenes = machine.scenes;
       sceneIndex = 0;
       showScene();
+      showView("scene");   
       story.classList.remove("hidden");
     });
 }
@@ -95,13 +112,28 @@ storyPrev.addEventListener("click", () => {
 });
 
 storyNext.addEventListener("click", () => {
-  sceneIndex = sceneIndex + 1;
-  showScene();
+  if (sceneIndex === scenes.length - 1) {
+    showView("ready");
+  } else {
+    sceneIndex = sceneIndex + 1;
+    showScene();
+  }
 });
 
-storyClose.addEventListener("click", () => {
-  story.classList.add("hidden");
+readyBack.addEventListener("click", () => {
+  showView("scene");
 });
+
+playButton.addEventListener("click", () => {
+  showView("quiz");
+});
+
+function closeStory() {
+  story.classList.add("hidden");
+}
+
+storyClose.addEventListener("click", closeStory);
+readyClose.addEventListener("click", closeStory);
 
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {

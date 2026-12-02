@@ -156,26 +156,45 @@ body {
 }
 
 #ready-view { /* pantalla "listo para jugar" */
+  padding: 30px 0 10px;
   text-align: center;
-  padding: 10px 0;
 }
 
-#ready-view p { /* texto "¿Listo para jugar?" */
+#ready-title { /* letras grandes y divertidas */
+  margin: 0;
   font-family: Fredoka, sans-serif;
-  font-size: 24px;
-  margin: 0 0 12px;
+  font-size: 52px;
+  line-height: 1;
+  color: #5B2EFF;
+  text-shadow: 3px 3px 0 #FFD23F;
+  transform: rotate(-3deg);
 }
 
-#play { /* botón grande de jugar, en el centro */
-  display: block;
-  margin: 0 auto 12px;
-  padding: 16px 48px;
+#ready-buttons { /* fila: Volver, Jugar y Cerrar */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 36px;
+}
+
+#ready-buttons button { /* sin el margen general de los botones */
+  margin: 0;
+}
+
+#ready-back { /* Volver, a la izquierda */
+  justify-self: start;
+  background: #FFFFFF;
+}
+
+#ready-close { /* Cerrar, a la derecha */
+  justify-self: end;
+  background: #FFFFFF;
+}
+
+#play { /* Jugar, grande y en el centro */
+  padding: 16px 40px;
   font-size: 30px;
   background: #2EE6A6;
-}
-
-#ready-back { /* botón Volver, debajo de Jugar */
-  background: #FFFFFF;
 }
 
 #quiz-question { /* pregunta del cuestionario */
