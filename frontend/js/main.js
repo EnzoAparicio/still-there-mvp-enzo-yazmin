@@ -76,6 +76,7 @@ const quizResult = document.getElementById("quiz-result");
 let scenes = [];
 let sceneIndex = 0;
 let question = null;
+let currentId = null;
 
 const views = { scene: sceneView, ready: readyView, quiz: quizView };
 
@@ -102,9 +103,32 @@ function showQuiz() {
     const button = document.createElement("button");
     button.textContent = option.es;
     button.dataset.id = option.id;
+    button.addEventListener("click", () => answer(button));
     quizOptions.appendChild(button);
   });
   showView("quiz");
+}
+
+function answer(button) {
+  fetch(`api/machines/${currentId}/answer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ optionId: Number(button.dataset.id) })
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      if (result.correct) {
+        button.classList.add("correct");
+        quizResult.textContent = "¡Correcto!";
+        quizOptions.querySelectorAll("button").forEach((b) => {
+          b.disabled = true;
+        });
+      } else {
+        button.classList.add("wrong");
+        button.disabled = true;
+        quizResult.textContent = "Casi. ¡Probá de nuevo!";
+      }
+    });
 }
 
 function openStory(id) {
@@ -117,6 +141,7 @@ function openStory(id) {
       storyCredit.textContent = "Foto: " + machine.photo.credit;
       scenes = machine.scenes;
       question = machine.question;
+      currentId = id;
       sceneIndex = 0;
       showScene();
       showView("scene");   
