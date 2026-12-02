@@ -135,17 +135,17 @@ function showView(name) {
 }
 
 function showScene() {
-  storyText.textContent = scenes[sceneIndex].es;
+  storyText.textContent = scenes[sceneIndex][lang];
   storyPrev.classList.toggle("hidden", sceneIndex === 0);
 }
 
 function showQuiz() {
-  quizQuestion.textContent = question.es;
+  quizQuestion.textContent = 	question[lang];
   quizResult.textContent = "";
   quizOptions.innerHTML = "";
   question.options.forEach((option) => {
     const button = document.createElement("button");
-    button.textContent = option.es;
+    button.textContent = option[lang];
     button.dataset.id = option.id;
     button.addEventListener("click", () => answer(button));
     quizOptions.appendChild(button);
@@ -163,14 +163,14 @@ function answer(button) {
     .then((result) => {
       if (result.correct) {
         button.classList.add("correct");
-        quizResult.textContent = "¡Correcto!";
+        quizResult.textContent = TEXTS[lang].correct;
         quizOptions.querySelectorAll("button").forEach((b) => {
           b.disabled = true;
         });
       } else {
         button.classList.add("wrong");
         button.disabled = true;
-        quizResult.textContent = "Casi. ¡Probá de nuevo!";
+        quizResult.textContent = TEXTS[lang].wrong;
       }
     });
 }
@@ -179,10 +179,10 @@ function openStory(id) {
   fetch(`api/machines/${id}`)
     .then((response) => response.json())
     .then((machine) => {
-      storyTitle.textContent = machine.name.es;
+      storyTitle.textContent = machine.name[lang];
       storyPhoto.src = machine.photo.url;
-      storyPhoto.alt = machine.name.es;
-      storyCredit.textContent = "Foto: " + machine.photo.credit;
+      storyPhoto.alt = machine.name[lang];
+      storyCredit.textContent = TEXTS[lang].photo + machine.photo.credit;
       scenes = machine.scenes;
       question = machine.question;
       currentId = id;
