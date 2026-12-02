@@ -19,7 +19,12 @@ const TEXTS = {
     lang: "🌐 English",
     photo: "Foto: ",
     correct: "¡Correcto!",
-    wrong: "Casi. ¡Probá de nuevo!"
+    wrong: "Casi. ¡Probá de nuevo!",
+    "next-question": "Siguiente pregunta",
+    "end-title": "¡Terminaste!",
+    "end-map": "Volver al mapa",
+    "question-of": "Pregunta {n} de {total}",
+    score: "Acertaste {n} de {total} al primer intento"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -35,7 +40,12 @@ const TEXTS = {
     lang: "🌐 Español",
     photo: "Photo: ",
     correct: "Correct!",
-    wrong: "Almost. Try again!"
+    wrong: "Almost. Try again!",
+    "next-question": "Next question",
+    "end-title": "You did it!",
+    "end-map": "Back to the map",
+    "question-of": "Question {n} of {total}",
+    score: "You got {n} of {total} on the first try"
   }
 };
 
