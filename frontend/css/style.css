@@ -244,3 +244,37 @@ body {
   box-shadow: 0 4px 0 #1B1340;
   cursor: pointer;
 }
+
+#quiz-progress { /* texto "Pregunta 1 de 4" */
+  margin: 0 0 6px;
+  font-family: Fredoka, sans-serif;
+  font-size: 16px;
+  color: #5B2EFF;
+}
+
+#quiz-next { /* botón Siguiente pregunta, a la derecha */
+  display: block;
+  margin: 12px 0 0 auto;
+  background: #2EE6A6;
+}
+
+#end-view { /* pantalla final */
+  padding: 30px 0 10px;
+  text-align: center;
+}
+
+#end-title { /* "¡Terminaste!" en letras grandes */
+  margin: 0 0 12px;
+  font-family: Fredoka, sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: #5B2EFF;
+  text-shadow: 3px 3px 0 #FFD23F;
+  transform: rotate(-3deg);
+}
+
+#end-score { /* cuántas acertó */
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 800;
+}
