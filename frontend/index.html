@@ -14,15 +14,15 @@
 <body>
   <section id="home">
     <h1>Still <span>There</span></h1>
-    <p>Elegí un mundo para explorar</p>
+    <p data-t="home-subtitle">Elegí un mundo para explorar</p>
     <div>
-      <button data-world="moon">🌕 Luna</button>
-      <button data-world="mars">🔴 Marte</button>
+      <button data-world="moon" data-t="moon">🌕 Luna</button>
+      <button data-world="mars" data-t="mars">🔴 Marte</button>
     </div>
   </section>
 
   <div id="map" class="hidden"></div>
-  <button id="back" class="hidden">← Volver al inicio</button>
+  <button id="back" class="hidden" data-t="back">← Volver al inicio</button>
 
   <div id="story" class="hidden">
     <div class="card">
@@ -34,16 +34,16 @@
 
       <div id="scene-view">
         <p id="story-text"></p>
-        <button id="story-prev">Anterior</button>
-        <button id="story-next">Siguiente</button>
+        <button id="story-prev" data-t="prev">Anterior</button>
+        <button id="story-next" data-t="next">Siguiente</button>
       </div>
 
       <div id="ready-view" class="hidden">
-        <p id="ready-title">¿Listo para jugar?</p>
+        <p id="ready-title" data-t="ready-title">¿Listo para jugar?</p>
         <div id="ready-buttons">
-          <button id="ready-back">Volver</button>
-          <button id="play">¡Jugar!</button>
-          <button id="ready-close">Cerrar</button>
+          <button id="ready-back" data-t="back-short">Volver</button>
+          <button id="play" data-t="play">¡Jugar!</button>
+          <button id="ready-close" data-t="close">Cerrar</button>
         </div>
       </div>
 
@@ -53,7 +53,7 @@
         <p id="quiz-result"></p>
       </div>
 
-      <button id="story-close">Cerrar</button>
+      <button id="story-close" data-t="close">Cerrar</button>
     </div>
   </div>
 
