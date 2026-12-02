@@ -81,7 +81,7 @@ function openStory(id) {
       storyTitle.textContent = machine.name.es;
       storyPhoto.src = machine.photo.url;
       storyPhoto.alt = machine.name.es;
-      storyCredit.textContent = machine.photo.credit;
+      storyCredit.textContent = "Foto: " + machine.photo.credit;
       scenes = machine.scenes;
       sceneIndex = 0;
       showScene();
