@@ -4,12 +4,56 @@ const TILES = {
   moon: "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",
   mars: "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg"
 };
+const TEXTS = {
+  es: {
+    "home-subtitle": "Elegí un mundo para explorar",
+    moon: "🌕 Luna",
+    mars: "🔴 Marte",
+    back: "← Volver al inicio",
+    prev: "Anterior",
+    next: "Siguiente",
+    "ready-title": "¿Listo para jugar?",
+    "back-short": "Volver",
+    play: "¡Jugar!",
+    close: "Cerrar",
+    lang: "🌐 English",
+    photo: "Foto: ",
+    correct: "¡Correcto!",
+    wrong: "Casi. ¡Probá de nuevo!"
+  },
+  en: {
+    "home-subtitle": "Choose a world to explore",
+    moon: "🌕 Moon",
+    mars: "🔴 Mars",
+    back: "← Back to start",
+    prev: "Previous",
+    next: "Next",
+    "ready-title": "Ready to play?",
+    "back-short": "Back",
+    play: "Play!",
+    close: "Close",
+    lang: "🌐 Español",
+    photo: "Photo: ",
+    correct: "Correct!",
+    wrong: "Almost. Try again!"
+  }
+};
 
 // Elementos de la página
 const home = document.getElementById("home");
 const mapDiv = document.getElementById("map");
 const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
+const langButton = document.getElementById("lang-button");
+
+// Idioma
+let lang = "es";
+
+function translate() {
+  document.querySelectorAll("[data-t]").forEach((element) => {
+    element.textContent = TEXTS[lang][element.dataset.t];
+  });
+}
 
 // Mapa
 const map = L.map("map", {
@@ -91,17 +135,17 @@ function showView(name) {
 }
 
 function showScene() {
-  storyText.textContent = scenes[sceneIndex].es;
+  storyText.textContent = scenes[sceneIndex][lang];
   storyPrev.classList.toggle("hidden", sceneIndex === 0);
 }
 
 function showQuiz() {
-  quizQuestion.textContent = question.es;
+  quizQuestion.textContent = 	question[lang];
   quizResult.textContent = "";
   quizOptions.innerHTML = "";
   question.options.forEach((option) => {
     const button = document.createElement("button");
-    button.textContent = option.es;
+    button.textContent = option[lang];
     button.dataset.id = option.id;
     button.addEventListener("click", () => answer(button));
     quizOptions.appendChild(button);
@@ -119,14 +163,14 @@ function answer(button) {
     .then((result) => {
       if (result.correct) {
         button.classList.add("correct");
-        quizResult.textContent = "¡Correcto!";
+        quizResult.textContent = TEXTS[lang].correct;
         quizOptions.querySelectorAll("button").forEach((b) => {
           b.disabled = true;
         });
       } else {
         button.classList.add("wrong");
         button.disabled = true;
-        quizResult.textContent = "Casi. ¡Probá de nuevo!";
+        quizResult.textContent = TEXTS[lang].wrong;
       }
     });
 }
@@ -135,10 +179,10 @@ function openStory(id) {
   fetch(`api/machines/${id}`)
     .then((response) => response.json())
     .then((machine) => {
-      storyTitle.textContent = machine.name.es;
+      storyTitle.textContent = machine.name[lang];
       storyPhoto.src = machine.photo.url;
-      storyPhoto.alt = machine.name.es;
-      storyCredit.textContent = "Foto: " + machine.photo.credit;
+      storyPhoto.alt = machine.name[lang];
+      storyCredit.textContent = TEXTS[lang].photo + machine.photo.credit;
       scenes = machine.scenes;
       question = machine.question;
       currentId = id;
@@ -187,3 +231,10 @@ backButton.addEventListener("click", () => {
   backButton.classList.add("hidden");
   home.classList.remove("hidden");
 });
+
+langButton.addEventListener("click", () => {
+  lang = lang === "es" ? "en" : "es";
+  translate();
+});
+
+translate();
