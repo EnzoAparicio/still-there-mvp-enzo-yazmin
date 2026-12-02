@@ -141,3 +141,58 @@ body {
 #story-close { /* el botón Cerrar, en otro color */
   background: #FFFFFF;
 }
+
+#ready-view { /* pantalla "listo para jugar" */
+  text-align: center;
+  padding: 10px 0;
+}
+
+#ready-view p { /* texto "¿Listo para jugar?" */
+  font-family: Fredoka, sans-serif;
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+#play { /* botón grande de jugar, en el centro */
+  display: block;
+  margin: 0 auto 12px;
+  padding: 16px 48px;
+  font-size: 30px;
+  background: #2EE6A6;
+}
+
+#ready-back { /* botón Volver, debajo de Jugar */
+  background: #FFFFFF;
+}
+
+#quiz-question { /* pregunta del cuestionario */
+  margin: 0 0 12px;
+  font-family: Fredoka, sans-serif;
+  font-size: 22px;
+}
+
+#quiz-options button { /* cada opción de respuesta */
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+#quiz-options button:hover { /* al pasar el mouse por una opción */
+  background: #F3F0FF;
+}
+
+#quiz-options button.correct { /* opción acertada */
+  background: #2EE6A6;
+}
+
+#quiz-options button.wrong { /* opción equivocada */
+  background: #FFB3B3;
+}
+
+#quiz-result { /* mensaje de resultado */
+  margin: 8px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
