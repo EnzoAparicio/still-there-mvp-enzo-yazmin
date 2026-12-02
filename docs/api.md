@@ -23,7 +23,7 @@ Lista de máquinas, para los pines del mapa. Parámetro opcional `?world=moon` o
 
 ## GET /api/machines/:id
 
-Una máquina con su historia y su pregunta: lo mismo que arriba, más `scenes` y `question`. Si la máquina no existe, devuelve `404`.
+Una máquina con su historia y sus 4 preguntas: lo mismo que arriba, más `scenes` y `questions`. Si la máquina no existe, devuelve `404`.
 
 ```json
 {
@@ -31,17 +31,23 @@ Una máquina con su historia y su pregunta: lo mismo que arriba, más `scenes` y
   "scenes": [
     { "es": "Llegué a Marte en enero de 2004...", "en": "I landed on Mars in January 2004..." }
   ],
-  "question": {
-    "es": "¿Qué terminó con mi misión?",
-    "en": "What ended my mission?",
-    "options": [
-      { "id": 7, "es": "Me caí en un cráter", "en": "I fell into a crater" }
-    ]
-  }
+  "questions": [
+    {
+      "id": 9,
+      "es": "¿Cuánto tiempo me pidieron que durara en Marte?",
+      "en": "How long was I asked to last on Mars?",
+      "options": [
+        { "id": 25, "es": "Una semana", "en": "One week" }
+      ]
+    }
+  ]
 }
 ```
 
-Las opciones no dicen cuál es la correcta: eso lo decide el servidor. El `id` de cada opción puede cambiar si se vuelve a ejecutar `npm run seed`, así que hay que tomarlo siempre de esta respuesta.
+- `questions` trae las 4 preguntas en orden, cada una con 3 opciones.
+- Las opciones no dicen cuál es la correcta: eso lo decide el servidor.
+- Los `id` pueden cambiar si se vuelve a ejecutar `npm run seed`, así que hay que tomarlos siempre de esta respuesta.
+- **Temporal:** la respuesta también trae `question` (en singular), que es la primera de las 4. Existe solo para que el frontend actual siga funcionando mientras pasa a usar `questions`. Se va a sacar.
 
 ## POST /api/machines/:id/answer
 
@@ -61,7 +67,7 @@ Respuesta:
 
 | Código | Cuándo |
 |---|---|
-| `200` | La opción pertenece a la pregunta de esa máquina; `correct` dice si es la correcta |
+| `200` | La opción pertenece a alguna de las preguntas de esa máquina; `correct` dice si es la correcta |
 | `400` | `optionId` falta, no es un número entero o es de otra máquina |
 | `404` | La máquina no existe |
 
