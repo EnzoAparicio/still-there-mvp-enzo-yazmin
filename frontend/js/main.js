@@ -44,7 +44,7 @@ function showWorld(world) {
     .then((response) => response.json())
     .then((machines) => {
       machines.forEach((machine) => {
-        L.marker([machine.lat, machine.lng]).bindPopup(machine.name.es).addTo(pins);
+        L.marker([machine.lat, machine.lng]).on("click", () => openStory(machine.id)).addTo(pins);
       });
     });
 
@@ -52,6 +52,48 @@ function showWorld(world) {
   map.setView([0, 0], zoom);
   map.setMinZoom(zoom);
 }
+
+// Historia de una máquina
+const story = document.getElementById("story");
+const storyTitle = document.getElementById("story-title");
+const storyPhoto = document.getElementById("story-photo");
+const storyCredit = document.getElementById("story-credit");
+const storyText = document.getElementById("story-text");
+const storyNext = document.getElementById("story-next");
+const storyClose = document.getElementById("story-close");
+
+let scenes = [];
+let sceneIndex = 0;
+
+function showScene() {
+  storyText.textContent = scenes[sceneIndex].es;
+  const isLast = sceneIndex === scenes.length - 1;
+  storyNext.classList.toggle("hidden", isLast);
+}
+
+function openStory(id) {
+  fetch(`api/machines/${id}`)
+    .then((response) => response.json())
+    .then((machine) => {
+      storyTitle.textContent = machine.name.es;
+      storyPhoto.src = machine.photo.url;
+      storyPhoto.alt = machine.name.es;
+      storyCredit.textContent = machine.photo.credit;
+      scenes = machine.scenes;
+      sceneIndex = 0;
+      showScene();
+      story.classList.remove("hidden");
+    });
+}
+
+storyNext.addEventListener("click", () => {
+  sceneIndex = sceneIndex + 1;
+  showScene();
+});
+
+storyClose.addEventListener("click", () => {
+  story.classList.add("hidden");
+});
 
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
