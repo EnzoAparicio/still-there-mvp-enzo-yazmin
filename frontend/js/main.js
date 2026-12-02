@@ -8,6 +8,7 @@ const TILES = {
 // Elementos de la página
 const home = document.getElementById("home");
 const mapDiv = document.getElementById("map");
+const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
 
 // Mapa
@@ -44,7 +45,7 @@ function showWorld(world) {
     .then((response) => response.json())
     .then((machines) => {
       machines.forEach((machine) => {
-        L.marker([machine.lat, machine.lng]).bindPopup(machine.name.es).addTo(pins);
+        L.marker([machine.lat, machine.lng]).on("click", () => openStory(machine.id)).addTo(pins);
       });
     });
 
@@ -52,6 +53,128 @@ function showWorld(world) {
   map.setView([0, 0], zoom);
   map.setMinZoom(zoom);
 }
+
+// Historia de una máquina
+const story = document.getElementById("story");
+const storyTitle = document.getElementById("story-title");
+const storyPhoto = document.getElementById("story-photo");
+const storyCredit = document.getElementById("story-credit");
+const storyText = document.getElementById("story-text");
+const storyNext = document.getElementById("story-next");
+const storyClose = document.getElementById("story-close");
+const sceneView = document.getElementById("scene-view");
+const readyView = document.getElementById("ready-view");
+const quizView = document.getElementById("quiz-view");
+const playButton = document.getElementById("play");
+const readyBack = document.getElementById("ready-back");
+const photoBox = document.getElementById("photo-box");
+const readyClose = document.getElementById("ready-close");
+const quizQuestion = document.getElementById("quiz-question");
+const quizOptions = document.getElementById("quiz-options");
+const quizResult = document.getElementById("quiz-result");
+
+let scenes = [];
+let sceneIndex = 0;
+let question = null;
+let currentId = null;
+
+const views = { scene: sceneView, ready: readyView, quiz: quizView };
+
+function showView(name) {
+  Object.keys(views).forEach((key) => {
+    views[key].classList.toggle("hidden", key !== name);
+  });
+  const isReady = name === "ready";
+  photoBox.classList.toggle("hidden", isReady);
+  storyTitle.classList.toggle("hidden", isReady);
+  storyClose.classList.toggle("hidden", isReady);
+}
+
+function showScene() {
+  storyText.textContent = scenes[sceneIndex].es;
+  storyPrev.classList.toggle("hidden", sceneIndex === 0);
+}
+
+function showQuiz() {
+  quizQuestion.textContent = question.es;
+  quizResult.textContent = "";
+  quizOptions.innerHTML = "";
+  question.options.forEach((option) => {
+    const button = document.createElement("button");
+    button.textContent = option.es;
+    button.dataset.id = option.id;
+    button.addEventListener("click", () => answer(button));
+    quizOptions.appendChild(button);
+  });
+  showView("quiz");
+}
+
+function answer(button) {
+  fetch(`api/machines/${currentId}/answer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ optionId: Number(button.dataset.id) })
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      if (result.correct) {
+        button.classList.add("correct");
+        quizResult.textContent = "¡Correcto!";
+        quizOptions.querySelectorAll("button").forEach((b) => {
+          b.disabled = true;
+        });
+      } else {
+        button.classList.add("wrong");
+        button.disabled = true;
+        quizResult.textContent = "Casi. ¡Probá de nuevo!";
+      }
+    });
+}
+
+function openStory(id) {
+  fetch(`api/machines/${id}`)
+    .then((response) => response.json())
+    .then((machine) => {
+      storyTitle.textContent = machine.name.es;
+      storyPhoto.src = machine.photo.url;
+      storyPhoto.alt = machine.name.es;
+      storyCredit.textContent = "Foto: " + machine.photo.credit;
+      scenes = machine.scenes;
+      question = machine.question;
+      currentId = id;
+      sceneIndex = 0;
+      showScene();
+      showView("scene");   
+      story.classList.remove("hidden");
+    });
+}
+
+storyPrev.addEventListener("click", () => {
+  sceneIndex = sceneIndex - 1;
+  showScene();
+});
+
+storyNext.addEventListener("click", () => {
+  if (sceneIndex === scenes.length - 1) {
+    showView("ready");
+  } else {
+    sceneIndex = sceneIndex + 1;
+    showScene();
+  }
+});
+
+readyBack.addEventListener("click", () => {
+  showView("scene");
+});
+
+playButton.addEventListener("click", showQuiz);
+
+function closeStory() {
+  story.classList.add("hidden");
+}
+
+storyClose.addEventListener("click", closeStory);
+readyClose.addEventListener("click", closeStory);
 
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
