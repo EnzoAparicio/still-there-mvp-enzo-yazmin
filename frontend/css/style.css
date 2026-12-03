@@ -74,7 +74,7 @@ body {
   cursor: pointer;
 }
 
-#story { /* capa oscura que cubre el mapa */
+#story, #ranking { /* capa oscura que cubre el mapa */
   position: fixed;
   inset: 0;
   z-index: 3000;
@@ -85,7 +85,7 @@ body {
   background: rgba(0, 0, 0, 0.7);
 }
 
-#story .card { /* tarjeta blanca de la historia */
+#story .card, #ranking .card { /* tarjeta blanca de la historia */
   width: min(520px, 100%);
   max-height: 90vh;
   overflow: auto;
@@ -97,7 +97,7 @@ body {
   font-family: Nunito, sans-serif;
 }
 
-#story h2 { /* nombre de la máquina */
+#story h2, #ranking h2 { /* nombre de la máquina */
   margin: 0 0 12px;
   font-family: Fredoka, sans-serif;
 }
@@ -136,7 +136,7 @@ body {
   font-weight: 800;
 }
 
-#story button { /* botones Siguiente y Cerrar */
+#story button, #ranking button { /* botones Siguiente y Cerrar */
   font-family: Fredoka, sans-serif;
   font-size: 18px;
   padding: 8px 18px;
@@ -302,4 +302,24 @@ body {
   margin: 0 0 24px;
   font-size: 22px;
   font-weight: 800;
+}
+
+#ranking-list { /* lista de jugadores */
+  margin: 0 0 16px;
+  padding-left: 28px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#ranking-close { /* botón Cerrar: a la derecha */
+  display: block;
+  margin: 12px 0 0 auto;
+  background: #FFFFFF;
+}
+
+#home #ranking-button { /* separado de Luna y Marte, más chico y en otro color */
+  margin-top: 50px;
+  padding: 14px 28px;
+  font-size: 22px;
+  background: #2EE6A6;
 }

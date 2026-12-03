@@ -26,7 +26,9 @@ const TEXTS = {
     "question-of": "Pregunta {n} de {total}",
     score: "Acertaste {n} de {total} al primer intento",
     "nickname-label": "Tu apodo (3 a 20 letras o números)",
-    "nickname-invalid": "El apodo debe tener de 3 a 20 letras, números o _"
+    "nickname-invalid": "El apodo debe tener de 3 a 20 letras, números o _",
+    ranking: "🏆 Ranking",
+    "ranking-title": "🏆 Los mejores"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -49,7 +51,9 @@ const TEXTS = {
     "question-of": "Question {n} of {total}",
     score: "You got {n} of {total} on the first try",
     "nickname-label": "Your nickname (3 to 20 letters or numbers)",
-    "nickname-invalid": "The nickname needs 3 to 20 letters, numbers or _"
+    "nickname-invalid": "The nickname needs 3 to 20 letters, numbers or _",
+    ranking: "🏆 Ranking",
+    "ranking-title": "🏆 Top players"
   }
 };
 
