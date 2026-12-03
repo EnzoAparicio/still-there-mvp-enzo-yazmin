@@ -19,6 +19,7 @@
       <button data-world="moon" data-t="moon">🌕 Luna</button>
       <button data-world="mars" data-t="mars">🔴 Marte</button>
     </div>
+    <button id="ranking-button" data-t="ranking">🏆 Ranking</button>
   </section>
 
   <div id="map" class="hidden"></div>
@@ -42,6 +43,9 @@
 
       <div id="ready-view" class="hidden">
         <p id="ready-title" data-t="ready-title">¿Listo para jugar?</p>
+        <label for="nickname" data-t="nickname-label">Tu apodo</label>
+        <input id="nickname" maxlength="20" autocomplete="off">
+        <p id="nickname-error"></p>
         <div id="ready-buttons">
           <button id="ready-back" data-t="back-short">Volver</button>
           <button id="play" data-t="play">¡Jugar!</button>
@@ -64,6 +68,14 @@
       </div>
 
       <button id="story-close" data-t="close">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="ranking" class="hidden">
+    <div class="card">
+      <h2 data-t="ranking-title">🏆 Los mejores</h2>
+      <ol id="ranking-list"></ol>
+      <button id="ranking-close" data-t="close">Cerrar</button>
     </div>
   </div>
 

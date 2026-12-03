@@ -24,7 +24,11 @@ const TEXTS = {
     "end-title": "¡Terminaste!",
     "end-map": "Volver al mapa",
     "question-of": "Pregunta {n} de {total}",
-    score: "Acertaste {n} de {total} al primer intento"
+    score: "Acertaste {n} de {total} al primer intento",
+    "nickname-label": "Tu apodo (3 a 20 letras o números)",
+    "nickname-invalid": "El apodo debe tener de 3 a 20 letras, números o _",
+    ranking: "🏆 Ranking",
+    "ranking-title": "🏆 Los mejores"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -45,7 +49,11 @@ const TEXTS = {
     "end-title": "You did it!",
     "end-map": "Back to the map",
     "question-of": "Question {n} of {total}",
-    score: "You got {n} of {total} on the first try"
+    score: "You got {n} of {total} on the first try",
+    "nickname-label": "Your nickname (3 to 20 letters or numbers)",
+    "nickname-invalid": "The nickname needs 3 to 20 letters, numbers or _",
+    ranking: "🏆 Ranking",
+    "ranking-title": "🏆 Top players"
   }
 };
 
@@ -131,6 +139,12 @@ const quizNext = document.getElementById("quiz-next");
 const endView = document.getElementById("end-view");
 const endScore = document.getElementById("end-score");
 const endClose = document.getElementById("end-close");
+const nicknameInput = document.getElementById("nickname");
+const nicknameError = document.getElementById("nickname-error");
+const ranking = document.getElementById("ranking");
+const rankingList = document.getElementById("ranking-list");
+const rankingButton = document.getElementById("ranking-button");
+const rankingClose = document.getElementById("ranking-close");
 
 let scenes = [];
 let sceneIndex = 0;
@@ -139,6 +153,7 @@ let questionIndex = 0;
 let firstTryCount = 0;
 let failedBefore = false;
 let currentId = null;
+let nickname = "";
 
 const views = { scene: sceneView, ready: readyView, quiz: quizView, end: endView };
 
@@ -194,10 +209,10 @@ function answer(button) {
   fetch(`api/machines/${currentId}/answer`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ optionId: Number(button.dataset.id) })
+    body: JSON.stringify({ optionId: Number(button.dataset.id), nickname: nickname })
   })
     .then((response) => response.json())
-        .then((result) => {
+    .then((result) => {
       if (result.correct) {
         if (!failedBefore) {
           firstTryCount = firstTryCount + 1;
@@ -230,7 +245,7 @@ function openStory(id) {
       currentId = id;
       sceneIndex = 0;
       showScene();
-      showView("scene");   
+      showView("scene");
       story.classList.remove("hidden");
     });
 }
@@ -253,7 +268,26 @@ readyBack.addEventListener("click", () => {
   showView("scene");
 });
 
-playButton.addEventListener("click", startQuiz);
+function register() {
+  const value = nicknameInput.value.trim();
+  fetch("api/players", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nickname: value })
+  }).then((response) => {
+    if (!response.ok) {
+      nicknameError.dataset.t = "nickname-invalid";
+      translate();
+      return;
+    }
+    nickname = value;
+    delete nicknameError.dataset.t;
+    nicknameError.textContent = "";
+    startQuiz();
+  });
+}
+
+playButton.addEventListener("click", register);
 
 quizNext.addEventListener("click", () => {
   questionIndex = questionIndex + 1;
@@ -272,9 +306,29 @@ storyClose.addEventListener("click", closeStory);
 readyClose.addEventListener("click", closeStory);
 endClose.addEventListener("click", closeStory);
 
+function showRanking() {
+  fetch("api/ranking")
+    .then((response) => response.json())
+    .then((players) => {
+      rankingList.innerHTML = "";
+      players.forEach((player) => {
+        const item = document.createElement("li");
+        item.textContent = `${player.nickname}: ${player.points}`;
+        rankingList.appendChild(item);
+      });
+      ranking.classList.remove("hidden");
+    });
+}
+
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
   button.addEventListener("click", () => showWorld(button.dataset.world));
+});
+
+rankingButton.addEventListener("click", showRanking);
+
+rankingClose.addEventListener("click", () => {
+  ranking.classList.add("hidden");
 });
 
 // Botón de volver al inicio
