@@ -141,6 +141,10 @@ const endScore = document.getElementById("end-score");
 const endClose = document.getElementById("end-close");
 const nicknameInput = document.getElementById("nickname");
 const nicknameError = document.getElementById("nickname-error");
+const ranking = document.getElementById("ranking");
+const rankingList = document.getElementById("ranking-list");
+const rankingButton = document.getElementById("ranking-button");
+const rankingClose = document.getElementById("ranking-close");
 
 let scenes = [];
 let sceneIndex = 0;
@@ -302,9 +306,29 @@ storyClose.addEventListener("click", closeStory);
 readyClose.addEventListener("click", closeStory);
 endClose.addEventListener("click", closeStory);
 
+function showRanking() {
+  fetch("api/ranking")
+    .then((response) => response.json())
+    .then((players) => {
+      rankingList.innerHTML = "";
+      players.forEach((player) => {
+        const item = document.createElement("li");
+        item.textContent = `${player.nickname}: ${player.points}`;
+        rankingList.appendChild(item);
+      });
+      ranking.classList.remove("hidden");
+    });
+}
+
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
   button.addEventListener("click", () => showWorld(button.dataset.world));
+});
+
+rankingButton.addEventListener("click", showRanking);
+
+rankingClose.addEventListener("click", () => {
+  ranking.classList.add("hidden");
 });
 
 // Botón de volver al inicio
