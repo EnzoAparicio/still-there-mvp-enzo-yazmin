@@ -5,7 +5,11 @@ function seed(db) {
   const load = db.transaction(() => {
     // Las tablas de contenido se borran y se vuelven a crear, así siempre
     // tienen la estructura de schema.sql aunque la base sea de una versión anterior.
+    // Las respuestas de los jugadores apuntan a preguntas que se vuelven a crear
+    // con otros id, así que también se borran: el seed reinicia los puntajes.
+    // Los jugadores (players) se conservan.
     db.exec(`
+      DROP TABLE IF EXISTS first_answers;
       DROP TABLE IF EXISTS options;
       DROP TABLE IF EXISTS questions;
       DROP TABLE IF EXISTS story_scenes;
