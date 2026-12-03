@@ -201,7 +201,7 @@ function answer(button) {
   fetch(`api/machines/${currentId}/answer`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ optionId: Number(button.dataset.id) })
+    body: JSON.stringify({ optionId: Number(button.dataset.id), nickname: nickname })
   })
     .then((response) => response.json())
     .then((result) => {
