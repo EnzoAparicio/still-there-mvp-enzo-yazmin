@@ -28,26 +28,23 @@ function findById(db, id) {
     ...toMachine(row),
     scenes: scenes.map(s => ({ es: s.text_es, en: s.text_en })),
     questions,
-    // Temporal: la primera pregunta, para que el frontend actual siga funcionando
-    // hasta que use "questions". Sacarlo cuando el frontend esté actualizado.
-    question: questions[0],
   };
 }
 
 // Devuelve null si la máquina no existe, 'invalid-option' si la opción
-// no pertenece a ninguna pregunta de esa máquina, o { correct } en otro caso.
+// no pertenece a ninguna pregunta de esa máquina, o { correct, questionId } en otro caso.
 function checkAnswer(db, machineId, optionId) {
   const machine = db.prepare('SELECT id FROM machines WHERE id = ?').get(machineId);
   if (!machine) return null;
 
   const option = db.prepare(`
-    SELECT o.is_correct
+    SELECT o.is_correct, o.question_id
     FROM options o
     JOIN questions q ON q.id = o.question_id
     WHERE o.id = ? AND q.machine_id = ?`).get(optionId, machineId);
   if (!option) return 'invalid-option';
 
-  return { correct: option.is_correct === 1 };
+  return { correct: option.is_correct === 1, questionId: option.question_id };
 }
 
 function toMachine(row) {
