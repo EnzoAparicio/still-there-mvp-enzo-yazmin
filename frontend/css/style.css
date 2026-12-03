@@ -170,11 +170,36 @@ body {
   transform: rotate(-3deg);
 }
 
+#ready-view label { /* texto sobre el campo de apodo */
+  display: block;
+  margin-top: 28px;
+  font-weight: 800;
+}
+
+#nickname { /* campo de apodo */
+  display: block;
+  width: 70%;
+  margin: 8px auto 0;
+  padding: 10px;
+  font-family: Nunito, sans-serif;
+  font-size: 20px;
+  text-align: center;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+}
+
+#nickname-error { /* mensaje si el apodo no sirve */
+  min-height: 24px;
+  margin: 6px 0 0;
+  color: #D7263D;
+  font-weight: 800;
+}
+
 #ready-buttons { /* fila: Volver, Jugar y Cerrar */
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin-top: 36px;
+  margin-top: 12px;
 }
 
 #ready-buttons button { /* sin el margen general de los botones */

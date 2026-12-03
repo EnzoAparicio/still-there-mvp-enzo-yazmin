@@ -24,7 +24,8 @@ const TEXTS = {
     "end-title": "¡Terminaste!",
     "end-map": "Volver al mapa",
     "question-of": "Pregunta {n} de {total}",
-    score: "Acertaste {n} de {total} al primer intento"
+    score: "Acertaste {n} de {total} al primer intento",
+    "nickname-label": "Tu apodo (3 a 20 letras o números)"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -45,7 +46,8 @@ const TEXTS = {
     "end-title": "You did it!",
     "end-map": "Back to the map",
     "question-of": "Question {n} of {total}",
-    score: "You got {n} of {total} on the first try"
+    score: "You got {n} of {total} on the first try",
+    "nickname-label": "Your nickname (3 to 20 letters or numbers)"
   }
 };
 
