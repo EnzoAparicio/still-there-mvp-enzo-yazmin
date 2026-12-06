@@ -31,7 +31,9 @@ const TEXTS = {
     "ranking-title": "🏆 Los mejores",
     "total-points": "Tenés {n} puntos en total",
     "card-gold": "🥇 ¡Ganaste la ficha dorada de {name}!",
-    "card-silver": "🥈 ¡Ganaste la ficha plateada de {name}!"
+    "card-silver": "🥈 ¡Ganaste la ficha plateada de {name}!",
+    "my-cards": "🎴 Mis fichas",
+    "cards-empty": "Jugá una máquina para empezar tu colección."
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -59,7 +61,9 @@ const TEXTS = {
     "ranking-title": "🏆 Top players",
     "total-points": "You have {n} points in total",
     "card-gold": "🥇 You won the gold {name} card!",
-    "card-silver": "🥈 You won the silver {name} card!"
+    "card-silver": "🥈 You won the silver {name} card!",
+    "my-cards": "🎴 My cards",
+    "cards-empty": "Play a machine to start your collection."
   }
 };
 
@@ -69,6 +73,7 @@ const mapDiv = document.getElementById("map");
 const storyPrev = document.getElementById("story-prev");
 const backButton = document.getElementById("back");
 const langButton = document.getElementById("lang-button");
+
 
 // Idioma
 let lang = "es";
@@ -149,10 +154,17 @@ const endCard = document.getElementById("end-card");
 const endClose = document.getElementById("end-close");
 const nicknameInput = document.getElementById("nickname");
 const nicknameError = document.getElementById("nickname-error");
+
+// Ranking y fichas
 const ranking = document.getElementById("ranking");
 const rankingList = document.getElementById("ranking-list");
 const rankingButton = document.getElementById("ranking-button");
 const rankingClose = document.getElementById("ranking-close");
+const cards = document.getElementById("cards");
+const cardsMessage = document.getElementById("cards-message");
+const cardsList = document.getElementById("cards-list");
+const cardsButton = document.getElementById("cards-button");
+const cardsClose = document.getElementById("cards-close");
 
 let scenes = [];
 let sceneIndex = 0;
@@ -337,6 +349,37 @@ function showRanking() {
     });
 }
 
+function showCards() {
+  cardsList.innerHTML = "";
+  cardsMessage.classList.toggle("hidden", nickname !== "");
+  cards.classList.remove("hidden");
+  if (nickname === "") {
+    return;
+  }
+  Promise.all([
+    fetch("api/machines").then((response) => response.json()),
+    fetch(`api/players/${encodeURIComponent(nickname)}/progress`).then((response) => response.json())
+  ]).then(([machines, progress]) => {
+        machines.forEach((machine) => {
+      const item = document.createElement("li");
+      if (progress.perfect.includes(machine.id)) {
+        item.className = "gold";
+      } else if (progress.completed.includes(machine.id)) {
+        item.className = "silver";
+      }
+      const photo = document.createElement("img");
+      photo.src = machine.photo.url;
+      photo.alt = machine.name[lang];
+      const name = document.createElement("p");
+      name.textContent = machine.name[lang];
+      const credit = document.createElement("small");
+      credit.textContent = TEXTS[lang].photo + machine.photo.credit;
+      item.append(photo, name, credit);
+      cardsList.appendChild(item);
+    });
+  });
+}
+
 // Botones de la portada
 document.querySelectorAll("[data-world]").forEach((button) => {
   button.addEventListener("click", () => showWorld(button.dataset.world));
@@ -346,6 +389,13 @@ rankingButton.addEventListener("click", showRanking);
 
 rankingClose.addEventListener("click", () => {
   ranking.classList.add("hidden");
+});
+
+// Botón de mis fichas
+cardsButton.addEventListener("click", showCards);
+
+cardsClose.addEventListener("click", () => {
+  cards.classList.add("hidden");
 });
 
 // Botón de volver al inicio
