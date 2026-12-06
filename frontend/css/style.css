@@ -74,7 +74,7 @@ body {
   cursor: pointer;
 }
 
-#story, #ranking { /* capa oscura que cubre el mapa */
+#story, #ranking, #cards { /* capa oscura que cubre el mapa */
   position: fixed;
   inset: 0;
   z-index: 3000;
@@ -85,7 +85,7 @@ body {
   background: rgba(0, 0, 0, 0.7);
 }
 
-#story .card, #ranking .card { /* tarjeta blanca de la historia */
+#story .card, #ranking .card, #cards .card { /* tarjeta blanca de la historia */
   width: min(520px, 100%);
   max-height: 90vh;
   overflow: auto;
@@ -97,7 +97,7 @@ body {
   font-family: Nunito, sans-serif;
 }
 
-#story h2, #ranking h2 { /* nombre de la máquina */
+#story h2, #ranking h2, #cards h2 { /* nombre de la máquina */
   margin: 0 0 12px;
   font-family: Fredoka, sans-serif;
 }
@@ -136,7 +136,7 @@ body {
   font-weight: 800;
 }
 
-#story button, #ranking button { /* botones Siguiente y Cerrar */
+#story button, #ranking button, #cards button { /* botones Siguiente y Cerrar */
   font-family: Fredoka, sans-serif;
   font-size: 18px;
   padding: 8px 18px;
@@ -311,15 +311,55 @@ body {
   font-weight: 800;
 }
 
-#ranking-close { /* botón Cerrar: a la derecha */
+#ranking-close, #cards-close { /* botón Cerrar: a la derecha */
   display: block;
   margin: 12px 0 0 auto;
   background: #FFFFFF;
 }
 
-#home #ranking-button { /* separado de Luna y Marte, más chico y en otro color */
+#home #ranking-button, #home #cards-button { /* separado de Luna y Marte, más chico y en otro color */
   margin-top: 50px;
   padding: 14px 28px;
   font-size: 22px;
   background: #2EE6A6;
+}
+
+#cards-list { /* fichas en dos columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#cards-list li { /* ficha bloqueada: gris */
+  padding: 8px;
+  border: 5px solid #CCCCCC;
+  border-radius: 16px;
+  background: #EEEEEE;
+  text-align: center;
+  font-weight: 800;
+}
+
+#cards-list li.gold { /* ficha dorada */
+  border-color: #D4A017;
+  background: linear-gradient(160deg, #FFF3B0, #FFD23F);
+}
+
+#cards-list li.silver { /* ficha plateada */
+  border-color: #8E99A8;
+  background: linear-gradient(160deg, #FFFFFF, #C5CDD8);
+}
+
+#cards-list img { /* foto de la máquina */
+  height: 110px;
+  object-fit: cover;
+}
+
+#cards-list li:not(.gold):not(.silver) img { /* foto apagada si no la ganaste */
+  filter: grayscale(1) blur(4px);
+}
+
+#cards-list p {
+  margin: 6px 0;
 }

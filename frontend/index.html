@@ -20,6 +20,7 @@
       <button data-world="mars" data-t="mars">🔴 Marte</button>
     </div>
     <button id="ranking-button" data-t="ranking">🏆 Ranking</button>
+    <button id="cards-button" data-t="my-cards">🎴 Mis fichas</button>
   </section>
 
   <div id="map" class="hidden"></div>
@@ -64,6 +65,8 @@
       <div id="end-view" class="hidden">
         <p id="end-title" data-t="end-title">¡Terminaste!</p>
         <p id="end-score"></p>
+        <p id="end-points"></p>
+        <p id="end-card"></p>
         <button id="end-close" data-t="end-map">Volver al mapa</button>
       </div>
 
@@ -76,6 +79,15 @@
       <h2 data-t="ranking-title">🏆 Los mejores</h2>
       <ol id="ranking-list"></ol>
       <button id="ranking-close" data-t="close">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="cards" class="hidden">
+    <div class="card">
+      <h2 data-t="my-cards">🎴 Mis fichas</h2>
+      <p id="cards-message" class="hidden" data-t="cards-empty">Jugá una máquina para empezar tu colección.</p>
+      <ul id="cards-list"></ul>
+      <button id="cards-close" data-t="close">Cerrar</button>
     </div>
   </div>
 
