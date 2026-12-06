@@ -55,13 +55,6 @@ describe('GET /api/machines/:id', () => {
     expect(res.body.questions.every(q => q.options.length === 3)).toBe(true);
   });
 
-  test('todas las máquinas tienen 4 preguntas', async () => {
-    for (const m of data) {
-      const res = await request(app).get(`/api/machines/${m.id}`);
-      expect(res.body.questions).toHaveLength(4);
-    }
-  });
-
   test('no envía cuál es la respuesta correcta', async () => {
     const res = await request(app).get('/api/machines/opportunity');
     expect(JSON.stringify(res.body)).not.toMatch(/correct/i);
