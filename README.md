@@ -14,6 +14,11 @@ npm start
 ```
 Abrir http://localhost:3000
 
+Para correr las pruebas automáticas (dentro de `backend`):
+```bash
+npm test
+```
+
 ## Estructura
 ```
 backend/    API (Node.js + Express + SQLite)

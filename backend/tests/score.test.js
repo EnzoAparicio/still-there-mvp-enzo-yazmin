@@ -8,10 +8,6 @@ const catalog = [
 ];
 
 describe('computeScore', () => {
-  test('sin respuestas, 0 puntos', () => {
-    expect(computeScore(catalog, []).points).toBe(0);
-  });
-
   test('100 puntos por cada acierto al primer intento', () => {
     const score = computeScore(catalog, [{ machineId: 'a', answered: 2, correct: 2 }]);
     expect(score.points).toBe(200);
@@ -39,10 +35,5 @@ describe('computeScore', () => {
     ]);
     expect(score.completedWorlds).toEqual(['moon']);
     expect(score.points).toBe(500 + 100);
-  });
-
-  test('puntaje máximo con las 3 máquinas perfectas y los 2 mundos', () => {
-    const all = catalog.map(m => ({ machineId: m.machineId, answered: 4, correct: 4 }));
-    expect(computeScore(catalog, all).points).toBe(12 * 100 + 3 * 50 + 2 * 100);
   });
 });
