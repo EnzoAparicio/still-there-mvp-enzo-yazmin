@@ -28,7 +28,10 @@ const TEXTS = {
     "nickname-label": "Tu apodo (3 a 20 letras o números)",
     "nickname-invalid": "El apodo debe tener de 3 a 20 letras, números o _",
     ranking: "🏆 Ranking",
-    "ranking-title": "🏆 Los mejores"
+    "ranking-title": "🏆 Los mejores",
+    "total-points": "Tenés {n} puntos en total",
+    "card-gold": "🥇 ¡Ganaste la ficha dorada de {name}!",
+    "card-silver": "🥈 ¡Ganaste la ficha plateada de {name}!"
   },
   en: {
     "home-subtitle": "Choose a world to explore",
@@ -53,7 +56,10 @@ const TEXTS = {
     "nickname-label": "Your nickname (3 to 20 letters or numbers)",
     "nickname-invalid": "The nickname needs 3 to 20 letters, numbers or _",
     ranking: "🏆 Ranking",
-    "ranking-title": "🏆 Top players"
+    "ranking-title": "🏆 Top players",
+    "total-points": "You have {n} points in total",
+    "card-gold": "🥇 You won the gold {name} card!",
+    "card-silver": "🥈 You won the silver {name} card!"
   }
 };
 
@@ -138,6 +144,8 @@ const quizProgress = document.getElementById("quiz-progress");
 const quizNext = document.getElementById("quiz-next");
 const endView = document.getElementById("end-view");
 const endScore = document.getElementById("end-score");
+const endPoints = document.getElementById("end-points");
+const endCard = document.getElementById("end-card");
 const endClose = document.getElementById("end-close");
 const nicknameInput = document.getElementById("nickname");
 const nicknameError = document.getElementById("nickname-error");
@@ -202,6 +210,15 @@ function showEnd() {
   endScore.textContent = TEXTS[lang].score
     .replace("{n}", firstTryCount)
     .replace("{total}", questions.length);
+  endPoints.textContent = "";
+  endCard.textContent = "";
+  fetch(`api/players/${encodeURIComponent(nickname)}/progress`)
+    .then((response) => response.json())
+    .then((progress) => {
+      endPoints.textContent = TEXTS[lang]["total-points"].replace("{n}", progress.points);
+      const type = progress.perfect.includes(currentId) ? "card-gold" : "card-silver";
+      endCard.textContent = TEXTS[lang][type].replace("{name}", storyTitle.textContent);
+    });
   showView("end");
 }
 
