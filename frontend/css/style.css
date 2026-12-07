@@ -57,3 +57,309 @@ body {
 #home button:hover { /* efecto de rebote  al pasar el mouse */
   transform: translateY(-3px);
 }
+
+#back { /* botón de volver al inicio */
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2000;
+  font-family: Fredoka, sans-serif;
+  font-size: 18px;
+  padding: 8px 16px;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+  background: #FFD23F;
+  color: #1B1340;
+  box-shadow: 0 4px 0 #1B1340;
+  cursor: pointer;
+}
+
+#story, #ranking, #cards { /* capa oscura que cubre el mapa */
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+#story .card, #ranking .card, #cards .card { /* tarjeta blanca de la historia */
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 20px;
+  background: #FFFFFF;
+  color: #1B1340;
+  border: 4px solid #1B1340;
+  border-radius: 20px;
+  font-family: Nunito, sans-serif;
+}
+
+#story h2, #ranking h2, #cards h2 { /* nombre de la máquina */
+  margin: 0 0 12px;
+  font-family: Fredoka, sans-serif;
+}
+
+#story img { /* foto de NASA */
+  display: block;
+  width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  background: #000000;
+  border-radius: 12px;
+}
+
+#photo-box { /* contenedor de la foto, para poner el crédito encima */
+  position: relative;
+  margin-bottom: 12px;
+}
+
+#story-credit { /* crédito: etiqueta sobre la esquina de la foto */
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #FFFFFF;
+  font-size: 12px;
+}
+
+#story-text { /* texto de la escena */
+  padding: 14px;
+  background: #F3F0FF;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#story button, #ranking button, #cards button { /* botones Siguiente y Cerrar */
+  font-family: Fredoka, sans-serif;
+  font-size: 18px;
+  padding: 8px 18px;
+  margin-right: 8px;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+  background: #FFD23F;
+  color: #1B1340;
+  box-shadow: 0 4px 0 #1B1340;
+  cursor: pointer;
+}
+
+#story-close { /* botón Cerrar: blanco y a la derecha */
+  display: block;
+  margin: 12px 0 0 auto;
+  background: #FFFFFF;
+}
+
+#ready-view { /* pantalla "listo para jugar" */
+  padding: 30px 0 10px;
+  text-align: center;
+}
+
+#ready-title { /* letras grandes y divertidas */
+  margin: 0;
+  font-family: Fredoka, sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: #5B2EFF;
+  text-shadow: 3px 3px 0 #FFD23F;
+  transform: rotate(-3deg);
+}
+
+#ready-view label { /* texto sobre el campo de apodo */
+  display: block;
+  margin-top: 28px;
+  font-weight: 800;
+}
+
+#nickname { /* campo de apodo */
+  display: block;
+  width: 70%;
+  margin: 8px auto 0;
+  padding: 10px;
+  font-family: Nunito, sans-serif;
+  font-size: 20px;
+  text-align: center;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+}
+
+#nickname-error { /* mensaje si el apodo no sirve */
+  min-height: 24px;
+  margin: 6px 0 0;
+  color: #D7263D;
+  font-weight: 800;
+}
+
+#ready-buttons { /* fila: Volver, Jugar y Cerrar */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 12px;
+}
+
+#ready-buttons button { /* sin el margen general de los botones */
+  margin: 0;
+}
+
+#ready-back { /* Volver, a la izquierda */
+  justify-self: start;
+  background: #FFFFFF;
+}
+
+#ready-close { /* Cerrar, a la derecha */
+  justify-self: end;
+  background: #FFFFFF;
+}
+
+#play { /* Jugar, grande y en el centro */
+  padding: 16px 40px;
+  font-size: 30px;
+  background: #2EE6A6;
+}
+
+#quiz-question { /* pregunta del cuestionario */
+  margin: 0 0 12px;
+  font-family: Fredoka, sans-serif;
+  font-size: 22px;
+}
+
+#quiz-options button { /* cada opción de respuesta */
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+#quiz-options button:hover { /* al pasar el mouse por una opción */
+  background: #F3F0FF;
+}
+
+#quiz-options button.correct { /* opción acertada */
+  background: #2EE6A6;
+}
+
+#quiz-options button.wrong { /* opción equivocada */
+  background: #FFB3B3;
+}
+
+#quiz-result { /* mensaje de resultado */
+  margin: 8px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#lang-button { /* botón de idioma, abajo a la izquierda */
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2000;
+  font-family: Fredoka, sans-serif;
+  font-size: 18px;
+  padding: 8px 16px;
+  border: 3px solid #1B1340;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #1B1340;
+  box-shadow: 0 4px 0 #1B1340;
+  cursor: pointer;
+}
+
+#quiz-progress { /* texto "Pregunta 1 de 4" */
+  margin: 0 0 6px;
+  font-family: Fredoka, sans-serif;
+  font-size: 16px;
+  color: #5B2EFF;
+}
+
+#quiz-next { /* botón Siguiente pregunta, a la derecha */
+  display: block;
+  margin: 12px 0 0 auto;
+  background: #2EE6A6;
+}
+
+#end-view { /* pantalla final */
+  padding: 30px 0 10px;
+  text-align: center;
+}
+
+#end-title { /* "¡Terminaste!" en letras grandes */
+  margin: 0 0 12px;
+  font-family: Fredoka, sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: #5B2EFF;
+  text-shadow: 3px 3px 0 #FFD23F;
+  transform: rotate(-3deg);
+}
+
+#end-score { /* cuántas acertó */
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+#ranking-list { /* lista de jugadores */
+  margin: 0 0 16px;
+  padding-left: 28px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#ranking-close, #cards-close { /* botón Cerrar: a la derecha */
+  display: block;
+  margin: 12px 0 0 auto;
+  background: #FFFFFF;
+}
+
+#home #ranking-button, #home #cards-button { /* separado de Luna y Marte, más chico y en otro color */
+  margin-top: 50px;
+  padding: 14px 28px;
+  font-size: 22px;
+  background: #2EE6A6;
+}
+
+#cards-list { /* fichas en dos columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#cards-list li { /* ficha bloqueada: gris */
+  padding: 8px;
+  border: 5px solid #CCCCCC;
+  border-radius: 16px;
+  background: #EEEEEE;
+  text-align: center;
+  font-weight: 800;
+}
+
+#cards-list li.gold { /* ficha dorada */
+  border-color: #D4A017;
+  background: linear-gradient(160deg, #FFF3B0, #FFD23F);
+}
+
+#cards-list li.silver { /* ficha plateada */
+  border-color: #8E99A8;
+  background: linear-gradient(160deg, #FFFFFF, #C5CDD8);
+}
+
+#cards-list img { /* foto de la máquina */
+  height: 110px;
+  object-fit: cover;
+}
+
+#cards-list li:not(.gold):not(.silver) img { /* foto apagada si no la ganaste */
+  filter: grayscale(1) blur(4px);
+}
+
+#cards-list p {
+  margin: 6px 0;
+}

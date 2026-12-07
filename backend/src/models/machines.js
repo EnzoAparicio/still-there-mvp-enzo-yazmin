@@ -5,6 +5,48 @@ function findAll(db, world) {
   return rows.map(toMachine);
 }
 
+function findById(db, id) {
+  const row = db.prepare('SELECT * FROM machines WHERE id = ?').get(id);
+  if (!row) return null;
+
+  const scenes = db.prepare(
+    'SELECT text_es, text_en FROM story_scenes WHERE machine_id = ? ORDER BY position').all(id);
+  const questionRows = db.prepare(
+    'SELECT id, text_es, text_en FROM questions WHERE machine_id = ? ORDER BY position').all(id);
+  // is_correct no se selecciona: la respuesta correcta nunca sale del servidor.
+  const selectOptions = db.prepare(
+    'SELECT id, text_es, text_en FROM options WHERE question_id = ? ORDER BY id');
+
+  const questions = questionRows.map(q => ({
+    id: q.id,
+    es: q.text_es,
+    en: q.text_en,
+    options: selectOptions.all(q.id).map(o => ({ id: o.id, es: o.text_es, en: o.text_en })),
+  }));
+
+  return {
+    ...toMachine(row),
+    scenes: scenes.map(s => ({ es: s.text_es, en: s.text_en })),
+    questions,
+  };
+}
+
+// Devuelve null si la máquina no existe, 'invalid-option' si la opción
+// no pertenece a ninguna pregunta de esa máquina, o { correct, questionId } en otro caso.
+function checkAnswer(db, machineId, optionId) {
+  const machine = db.prepare('SELECT id FROM machines WHERE id = ?').get(machineId);
+  if (!machine) return null;
+
+  const option = db.prepare(`
+    SELECT o.is_correct, o.question_id
+    FROM options o
+    JOIN questions q ON q.id = o.question_id
+    WHERE o.id = ? AND q.machine_id = ?`).get(optionId, machineId);
+  if (!option) return 'invalid-option';
+
+  return { correct: option.is_correct === 1, questionId: option.question_id };
+}
+
 function toMachine(row) {
   return {
     id: row.id,
@@ -18,4 +60,4 @@ function toMachine(row) {
   };
 }
 
-module.exports = { findAll };
+module.exports = { findAll, findById, checkAnswer };

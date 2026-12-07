@@ -1,23 +1,98 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Still There</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;800&display=swap">  <!-- NUEVA -->
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-    <section id="home">
-     <h1>Still <span>There</span></h1>
-      <p>Elegí un mundo para explorar</p>
-      <div>
-        <button data-world="moon">🌕 Luna</button>
-        <button data-world="mars">🔴 Marte</button>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still There</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <section id="home">
+    <h1>Still <span>There</span></h1>
+    <p data-t="home-subtitle">Elegí un mundo para explorar</p>
+    <div>
+      <button data-world="moon" data-t="moon">🌕 Luna</button>
+      <button data-world="mars" data-t="mars">🔴 Marte</button>
+    </div>
+    <button id="ranking-button" data-t="ranking">🏆 Ranking</button>
+    <button id="cards-button" data-t="my-cards">🎴 Mis fichas</button>
+  </section>
+
+  <div id="map" class="hidden"></div>
+  <button id="back" class="hidden" data-t="back">← Volver al inicio</button>
+
+  <button id="lang-button" data-t="lang">🌐 English</button>
+
+  <div id="story" class="hidden">
+    <div class="card">
+      <h2 id="story-title"></h2>
+      <div id="photo-box">
+        <img id="story-photo" alt="">
+        <p id="story-credit"></p>
       </div>
-    </section>
-    <div id="map" class="hidden"></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="js/main.js"></script>
-  </body>
+
+      <div id="scene-view">
+        <p id="story-text"></p>
+        <button id="story-prev" data-t="prev">Anterior</button>
+        <button id="story-next" data-t="next">Siguiente</button>
+      </div>
+
+      <div id="ready-view" class="hidden">
+        <p id="ready-title" data-t="ready-title">¿Listo para jugar?</p>
+        <label for="nickname" data-t="nickname-label">Tu apodo</label>
+        <input id="nickname" maxlength="20" autocomplete="off">
+        <p id="nickname-error"></p>
+        <div id="ready-buttons">
+          <button id="ready-back" data-t="back-short">Volver</button>
+          <button id="play" data-t="play">¡Jugar!</button>
+          <button id="ready-close" data-t="close">Cerrar</button>
+        </div>
+      </div>
+
+      <div id="quiz-view" class="hidden">
+        <p id="quiz-progress"></p>
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-options"></div>
+        <p id="quiz-result"></p>
+        <button id="quiz-next" class="hidden" data-t="next-question">Siguiente pregunta</button>
+      </div>
+
+      <div id="end-view" class="hidden">
+        <p id="end-title" data-t="end-title">¡Terminaste!</p>
+        <p id="end-score"></p>
+        <p id="end-points"></p>
+        <p id="end-card"></p>
+        <button id="end-close" data-t="end-map">Volver al mapa</button>
+      </div>
+
+      <button id="story-close" data-t="close">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="ranking" class="hidden">
+    <div class="card">
+      <h2 data-t="ranking-title">🏆 Los mejores</h2>
+      <ol id="ranking-list"></ol>
+      <button id="ranking-close" data-t="close">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="cards" class="hidden">
+    <div class="card">
+      <h2 data-t="my-cards">🎴 Mis fichas</h2>
+      <p id="cards-message" class="hidden" data-t="cards-empty">Jugá una máquina para empezar tu colección.</p>
+      <ul id="cards-list"></ul>
+      <button id="cards-close" data-t="close">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
 </html>
